@@ -615,3 +615,30 @@
         justify-content: center;
     }
 }
+
+/* Native customization controls, scoped to the HandyPal settings screen. */
+.handypal-appearance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:20px 0; }
+.handypal-appearance-grid label { display:block; margin-bottom:8px; font-weight:600; }
+.handypal-appearance-grid select { width:100%; max-width:none; }
+.handypal-appearance-grid input[type=color] { width:100%; height:36px; padding:3px; border:1px solid #8c8f94; background:#fff; border-radius:4px; }
+.handypal-launcher-preview { position:relative; height:150px; margin-bottom:24px; border:1px solid #dcdcde; border-radius:8px; background:#f6f7f7; }
+.handypal-launcher-preview > span { display:block; margin:16px; color:#646970; }
+#handypal-preview-button { position:absolute; width:52px; height:52px; border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; }
+#handypal-preview-button .dashicons { width:30px; height:30px; font-size:30px; }
+#handypal-preview-button.preview-mini { width:32px; height:32px; }
+#handypal-preview-button.preview-mini .dashicons { width:20px; height:20px; font-size:20px; }
+.preview-bottom-right { bottom:16px; right:16px; } .preview-bottom-left { bottom:16px; left:16px; }
+.preview-top-right { top:16px; right:16px; } .preview-top-left { top:16px; left:16px; }
+.handypal-fix-group { border-top:1px solid #dcdcde; padding:14px 0; }
+.handypal-fix-group summary { font-weight:600; cursor:pointer; padding:4px 0; }
+.handypal-fix-row { display:flex; gap:10px; align-items:flex-start; padding:12px 0; }
+.handypal-fix-row input { margin-top:3px; flex-shrink:0; }
+.handypal-fix-row label { display:block; }
+.handypal-fix-row strong, .handypal-fix-row .description { display:block; }
+.handypal-settings-error { color:#b32d2e; }
+@media (max-width:600px) { .handypal-appearance-grid { grid-template-columns:1fr; } }
+
+#handypal-rule-mode { display:block; width:100%; max-width:none; margin:8px 0; }
+#handypal-legacy-visibility { padding:12px; border-left:4px solid #dba617; background:#fcf9e8; margin:12px 0; }
+#handypal-shared-rules .handypal-fix-row { justify-content:space-between; align-items:center; border-bottom:1px solid #dcdcde; }
+#handypal-new-rule { flex:1; min-width:0; }

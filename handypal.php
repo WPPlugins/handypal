@@ -3,7 +3,7 @@
  * Plugin Name: HandyPal Accessibility Widget
  * Plugin URI: https://www.handypal.net/wordpress
  * Description: Add the HandyPal accessibility widget to your WordPress site. Offer visitor-controlled text, contrast, reading, and navigation tools.
- * Version: 1.4.4
+ * Version: 1.5.2
  * Author: HandyPal
  * Author URI: https://www.handypal.net
  * License: GPL v2 or later
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Plugin constants
-define('HANDYPAL_VERSION', '1.4.4');
+define('HANDYPAL_VERSION', '1.5.2');
 define('HANDYPAL_PLUGIN_FILE', __FILE__);
 define('HANDYPAL_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HANDYPAL_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -90,6 +90,7 @@ class HandyPal_Accessibility {
 
         // AJAX handlers
         add_action('wp_ajax_handypal_validate_token', array('HandyPal_Admin', 'ajax_validate_token'));
+        add_action('wp_ajax_handypal_widget_settings', array('HandyPal_Admin', 'ajax_widget_settings'));
 
     }
 

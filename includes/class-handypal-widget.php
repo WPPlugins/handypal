@@ -133,6 +133,7 @@ class HandyPal_Widget {
      */
     private static function is_page_excluded() {
         $settings = get_option('handypal_settings', array());
+        if (HandyPal_API::visibility_is_synced($settings)) { return false; }
         $filtered_pages = isset($settings['excluded_pages']) ? $settings['excluded_pages'] : '';
         $filter_mode = isset($settings['page_filter_mode']) ? $settings['page_filter_mode'] : 'exclude';
 

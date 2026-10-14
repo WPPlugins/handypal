@@ -159,6 +159,69 @@ class HandyPal_API {
     }
 
     /**
+     * Load or save the connected site's shared widget settings.
+     * Account tokens remain server-side; public widget keys are read-only.
+     *
+     * @param array $changes Explicit appearance/remediation changes, empty for read.
+     * @return array|WP_Error Current settings or a failed request.
+     */
+    public static function widget_settings($changes = array()) {
+        $settings = get_option('handypal_settings', array());
+        $token = isset($settings['token']) ? $settings['token'] : '';
+        if (strpos($token, 'act_') !== 0 || empty($settings['website_id'])) {
+            return new WP_Error('account_required', __('Connect with your private account token to customize this site.', 'handypal'));
+        }
+        if (!self::visibility_is_synced($settings) && self::legacy_visibility($settings) && empty($changes['adoptVisibility']) && (isset($changes['customization']['showWidget']) || isset($changes['customization']['pageRules']))) {
+            return new WP_Error('visibility_migration_required', __('Import WordPress visibility or choose HandyPal visibility before changing shared visibility rules.', 'handypal'));
+        }
+        $body = array('websiteId' => $settings['website_id'], 'siteUrl' => get_site_url());
+        foreach (array('customization', 'remediation') as $section) {
+            if (isset($changes[$section])) { $body[$section] = (object) $changes[$section]; }
+        }
+        $response = self::make_request('/api/wordpress/settings', $body, 'POST', array('Authorization' => 'Bearer ' . $token));
+        if (is_wp_error($response)) {
+            return new WP_Error('settings_unreachable', __('Unable to reach HandyPal. Your changes were not saved. Please try again.', 'handypal'));
+        }
+        $result = json_decode(wp_remote_retrieve_body($response), true);
+        if (wp_remote_retrieve_response_code($response) !== 200 || !is_array($result) || empty($result['success'])) {
+            return new WP_Error('settings_failed', isset($result['error']) && is_string($result['error']) ? $result['error'] : __('Unable to load or save settings.', 'handypal'));
+        }
+        if (!empty($changes)) { delete_transient('handypal_widget_config'); }
+        if (empty($settings['visibility_synced']) || $settings['visibility_synced'] !== $settings['website_id']) {
+            $legacy = self::legacy_visibility($settings);
+            if (empty($legacy) || !empty($changes['adoptVisibility'])) {
+                $settings['visibility_synced'] = $settings['website_id'];
+                update_option('handypal_settings', $settings);
+            } else {
+                $result['legacyVisibility'] = $legacy;
+            }
+        }
+        return $result;
+    }
+
+    /** Preserve pre-sync local visibility until the administrator chooses a migration. */
+    private static function legacy_visibility($settings) {
+        $ids = isset($settings['excluded_pages']) ? array_filter(array_map('absint', explode(',', $settings['excluded_pages']))) : array();
+        $include = isset($settings['page_filter_mode']) && $settings['page_filter_mode'] === 'include';
+        $disabled = isset($settings['enabled']) && !$settings['enabled'];
+        if (!$disabled && !$include && empty($ids)) { return null; }
+        $rules = array();
+        $unsupported = false;
+        foreach ($ids as $id) {
+            $url = get_permalink($id);
+            if (!$url || wp_parse_url($url, PHP_URL_QUERY)) { $unsupported = true; continue; }
+            $path = wp_parse_url($url, PHP_URL_PATH);
+            $rules[] = array('id'=>'wp_page_' . $id, 'pattern'=>$path ? $path : '/', 'enabled'=>true, 'createdAt'=>gmdate('c'));
+        }
+        return array('showWidget'=>!$disabled && !($include && empty($ids)), 'pageRules'=>array('mode'=>$include ? 'show_only_on' : 'show_all_except', 'rules'=>$rules), 'unsupported'=>$unsupported);
+    }
+
+    /** Is shared HandyPal visibility authoritative for this connected site? */
+    public static function visibility_is_synced($settings) {
+        return !empty($settings['website_id']) && isset($settings['visibility_synced']) && $settings['visibility_synced'] === $settings['website_id'];
+    }
+
+    /**
      * Make an API request
      *
      * @param string      $endpoint API endpoint.
@@ -166,7 +229,7 @@ class HandyPal_API {
      * @param string      $method   HTTP method (GET or POST).
      * @return array|WP_Error Response or error.
      */
-    private static function make_request($endpoint, $body = null, $method = 'POST') {
+    private static function make_request($endpoint, $body = null, $method = 'POST', $headers = array()) {
         $url = HANDYPAL_API_URL . $endpoint;
 
         $args = array(
@@ -177,6 +240,8 @@ class HandyPal_API {
                 'User-Agent' => 'HandyPal-WordPress/' . HANDYPAL_VERSION,
             ),
         );
+
+        $args['headers'] = array_merge($args['headers'], $headers);
 
         /**
          * SECURITY WARNING: SSL verification bypass for local development only.
@@ -268,7 +333,7 @@ class HandyPal_API {
         $settings = get_option('handypal_settings', array());
 
         // Must be enabled
-        if (empty($settings['enabled'])) {
+        if (!self::visibility_is_synced($settings) && empty($settings['enabled'])) {
             return false;
         }
 

@@ -3,7 +3,7 @@ Contributors: rgenzon
 Tags: accessibility, wcag, ada, a11y, disability
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.4.4
+Stable tag: 1.5.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -124,6 +124,25 @@ Privacy policy: https://www.handypal.net/privacy
 
 == Changelog ==
 
+= 1.5.2 =
+* Refresh clean, visible dashboards every 15 seconds without replacing unsaved edits.
+
+
+= 1.5.1 =
+* Share widget visibility and page-path rules with the HandyPal dashboard.
+* Retire local visibility overrides after an explicit import/keep choice when needed.
+* Refresh shared settings when returning to either dashboard, preserving unsaved edits.
+* Save only changed appearance fields so unrelated settings from the other dashboard are preserved.
+
+
+= 1.5.0 =
+* Customize widget color, position, icon, and size directly in Settings > HandyPal.
+* Control automatic accessibility fixes in grouped WordPress dashboard controls.
+* Keep appearance and fixes synchronized with your HandyPal website settings.
+* Private account tokens stay server-side; site ownership and active subscriptions are verified on every request.
+* Tested on WordPress 7.1.3 and PHP 8.3, with PHP 7.4 compatibility regression coverage.
+
+
 = 1.4.4 =
 * Fixed: Replacing or clearing an account token disconnects the previous website.
 * Fixed: Validation and fallback caches are bound to the token; fallback expires after 24 hours.
@@ -198,6 +217,10 @@ Privacy policy: https://www.handypal.net/privacy
 * 24-hour fallback caching for API issues
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Customize appearance and automatic fixes from the WordPress dashboard. Connect with your private HandyPal account token to use the new controls.
+
 
 = 1.4.4 =
 Fixes stale website connections when changing tokens and separates directory and direct-download update channels.
