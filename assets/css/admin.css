@@ -1,0 +1,617 @@
+/**
+ * HandyPal Admin Styles
+ */
+
+.handypal-admin {
+    max-width: 1100px;
+}
+
+/* 2-Column Layout */
+.handypal-columns {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.handypal-column-primary {
+    flex: 1;
+    min-width: 0;
+}
+
+.handypal-column-secondary {
+    width: 340px;
+    flex-shrink: 0;
+}
+
+/* Setting row with toggle */
+.handypal-setting-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.handypal-setting-row .handypal-toggle {
+    margin-top: 2px;
+}
+
+.handypal-setting-label {
+    flex: 1;
+}
+
+.handypal-setting-label strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.handypal-setting-label .description {
+    margin: 0;
+}
+
+.handypal-admin h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.handypal-logo {
+    display: flex;
+    align-items: center;
+}
+
+.handypal-logo svg {
+    flex-shrink: 0;
+}
+
+/* Cards */
+.handypal-card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+
+.handypal-card h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.handypal-card > .description {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #646970;
+}
+
+/* Token input */
+.handypal-token-input {
+    display: flex;
+    gap: 8px;
+    max-width: 400px;
+}
+
+.handypal-token-input input {
+    flex: 1;
+}
+
+.handypal-token-input .button {
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.handypal-token-input .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Toggle switch */
+.handypal-toggle {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.handypal-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.handypal-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 24px;
+}
+
+.handypal-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.handypal-toggle input:checked + .handypal-toggle-slider {
+    background-color: #18181b;
+}
+
+.handypal-toggle input:checked + .handypal-toggle-slider:before {
+    transform: translateX(20px);
+}
+
+.handypal-toggle input:focus + .handypal-toggle-slider {
+    box-shadow: 0 0 0 2px #2271b1;
+}
+
+/* Status box */
+.handypal-status-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 6px;
+}
+
+.handypal-card .handypal-status-box:first-child {
+    margin-top: 0;
+}
+
+.handypal-status-box.status-success {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+}
+
+.handypal-status-box.status-warning {
+    background: #fefce8;
+    border: 1px solid #fde047;
+}
+
+.handypal-status-box.status-error {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+}
+
+.handypal-status-box.status-info {
+    background: #f0f9ff;
+    border: 1px solid #7dd3fc;
+}
+
+.handypal-status-icon {
+    flex-shrink: 0;
+}
+
+.handypal-status-icon .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+
+.status-success .handypal-status-icon .dashicons {
+    color: #16a34a;
+}
+
+.status-warning .handypal-status-icon .dashicons {
+    color: #ca8a04;
+}
+
+.status-error .handypal-status-icon .dashicons {
+    color: #dc2626;
+}
+
+.status-info .handypal-status-icon .dashicons {
+    color: #0284c7;
+}
+
+.handypal-status-content {
+    flex: 1;
+}
+
+.handypal-status-content h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.handypal-status-content p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.handypal-status-content p strong {
+    color: #1f2937;
+}
+
+.handypal-last-check {
+    font-size: 12px !important;
+    color: #6b7280 !important;
+}
+
+.handypal-status-action {
+    flex-shrink: 0;
+}
+
+.handypal-status-action .button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.handypal-status-action .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Badges */
+.handypal-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-active,
+.badge-trialing {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-canceled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-past_due {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Help section */
+.handypal-help {
+    background: #f8fafc;
+}
+
+.handypal-help h2 {
+    margin-bottom: 12px;
+}
+
+.handypal-help ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.handypal-help li {
+    margin: 0;
+}
+
+.handypal-help a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    text-decoration: none;
+    color: #2271b1;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.handypal-help li:last-child a {
+    border-bottom: none;
+}
+
+.handypal-help a:hover {
+    color: #135e96;
+}
+
+.handypal-help a .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #6b7280;
+}
+
+.handypal-help a:hover .dashicons {
+    color: #2271b1;
+}
+
+/* Loading state */
+.handypal-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.handypal-spinner {
+    display: inline-block;
+    animation: handypal-spin 1s linear infinite;
+}
+
+@keyframes handypal-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Form table adjustments */
+.handypal-card .form-table {
+    margin: 0;
+}
+
+.handypal-card .form-table th {
+    padding-left: 0;
+    width: 180px;
+}
+
+.handypal-card .form-table td {
+    padding-right: 0;
+}
+
+.handypal-card .form-table td p.description {
+    margin-top: 8px;
+}
+
+/* Customize notice */
+.handypal-customize-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+}
+
+.handypal-customize-notice .dashicons {
+    color: #0284c7;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.handypal-customize-notice p {
+    margin: 0;
+    color: #0c4a6e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.handypal-customize-notice a {
+    color: #0369a1;
+    font-weight: 500;
+}
+
+.handypal-customize-notice a:hover {
+    color: #0284c7;
+}
+
+/* Version/Update section */
+.handypal-version-info p {
+    margin: 8px 0;
+}
+
+.handypal-update-available {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 12px 16px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+}
+
+.handypal-update-available .dashicons {
+    color: #b45309;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.handypal-update-available p {
+    margin: 0;
+    flex: 1;
+    color: #92400e;
+    font-weight: 500;
+}
+
+.handypal-up-to-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #166534;
+}
+
+.handypal-up-to-date .dashicons {
+    color: #16a34a;
+}
+
+.handypal-check-update {
+    margin-top: 12px;
+}
+
+.handypal-check-update a {
+    color: #2271b1;
+    text-decoration: none;
+}
+
+.handypal-check-update a:hover {
+    color: #135e96;
+    text-decoration: underline;
+}
+
+/* Page Exclusions */
+.handypal-page-selector {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.handypal-page-selector select {
+    flex: 1;
+    max-width: 300px;
+}
+
+.handypal-excluded-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.handypal-excluded-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f6f7f7;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.handypal-excluded-list .page-title {
+    flex: 1;
+    font-size: 13px;
+}
+
+.handypal-excluded-list .handypal-remove-page {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #cc1818;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.handypal-excluded-list .handypal-remove-page:hover {
+    opacity: 1;
+}
+
+.handypal-excluded-list .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Widget Preview */
+.handypal-preview-container {
+    margin-top: 16px;
+}
+
+.handypal-preview-frame {
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.handypal-preview-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.handypal-preview-note .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #9ca3af;
+}
+
+.handypal-preview-disabled {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #f9fafb;
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.handypal-preview-disabled .dashicons {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: #9ca3af;
+    margin-bottom: 8px;
+}
+
+.handypal-preview-disabled p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+    .handypal-columns {
+        flex-direction: column;
+    }
+
+    .handypal-column-secondary {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .handypal-card .form-table th,
+    .handypal-card .form-table td {
+        display: block;
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .handypal-card .form-table th {
+        padding-bottom: 4px;
+    }
+
+    .handypal-token-input {
+        max-width: 100%;
+    }
+
+    .handypal-status-box {
+        flex-direction: column;
+    }
+
+    .handypal-status-action {
+        width: 100%;
+    }
+
+    .handypal-status-action .button {
+        width: 100%;
+        justify-content: center;
+    }
+}
