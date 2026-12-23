@@ -3,25 +3,34 @@ Contributors: rgenzon
 Tags: accessibility, wcag, ada, a11y, disability
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add visitor-controlled accessibility tools to your WordPress site. Visitor-controlled text, contrast, reading, and navigation tools.
+Help visitors read and navigate your site with customizable text, contrast, and reading tools.
 
 == Description ==
 
-HandyPal is an accessibility widget that helps make your website usable for everyone, including people with disabilities. Its visitor tools complement accessibility audits and manual remediation of your site.
+Make your website easier to use. HandyPal gives visitors control over text, contrast, reading, and navigation. Customize the widget in WordPress and keep your settings in sync with your HandyPal dashboard.
 
-= Key Features =
+Start with the Free visitor widget. Paid plans add background fixes, optional AI assistance for labels, accessibility scans, and PDF reports. Use these tools to find your next improvements, alongside manual testing and fixes.
 
-* **Visitor Accessibility Tools** - Text, contrast, reading, and navigation preferences
-* **Text-to-Speech** - Full page narration for visually impaired users
-* **Language Translation** - Language translation tools
-* **Customizable Widget** - Match your brand with custom colors and positioning
-* **Accessibility Support** - Visitor tools complement accessibility audits and manual remediation
-* **Real-time Accessibility Audits** - Identify and fix accessibility issues
+= Help visitors read their way =
+
+Give visitors control over text size, spacing, contrast, reading guides, and browser-based text-to-speech. They choose the preferences that help them use your pages.
+
+= Keep your website's identity =
+
+Choose your widget color, icon, size, and position. Your existing theme stays in place.
+
+= Customize once. Keep settings connected =
+
+Adjust widget appearance and visibility in Settings > HandyPal or in your HandyPal dashboard. Saved settings are shared between both dashboards.
+
+= Find your next improvement =
+
+Paid plans add background fixes, optional AI assistance for link, button, and form labels, accessibility scans, and PDF reports. AI assistance is in beta. Review the results on your pages; automated tools complement manual testing and fixes.
 
 = Accessibility Features Include =
 
@@ -47,7 +56,7 @@ HandyPal is an accessibility widget that helps make your website usable for ever
 
 = Requirements =
 
-* A HandyPal account (free trial available at [handypal.net](https://www.handypal.net))
+* A HandyPal account (Free plan available at [handypal.net](https://www.handypal.net))
 * WordPress 5.0 or higher
 * PHP 7.4 or higher
 
@@ -55,7 +64,7 @@ HandyPal is an accessibility widget that helps make your website usable for ever
 
 = Automatic Installation =
 
-Once the WordPress.org listing is published, search for "HandyPal" under Plugins > Add New, install and activate it, then open Settings > HandyPal. Until then, use the manual ZIP installation below.
+Search for "HandyPal" under Plugins > Add New, install and activate it, then open Settings > HandyPal.
 
 = Manual Installation =
 
@@ -78,7 +87,7 @@ Once the WordPress.org listing is published, search for "HandyPal" under Plugins
 
 = Do I need a HandyPal account? =
 
-Yes, you need a HandyPal account to use this plugin. You can start a free 7-day trial at [handypal.net](https://www.handypal.net).
+Yes. The Free plan includes the visitor widget for one website, with HandyPal branding and 5,000 widget loads per month. Paid plans add background fixes, optional AI assistance, scans, and PDF reports. See current plans and trial terms at [handypal.net](https://www.handypal.net/pricing).
 
 = Will this slow down my website? =
 
@@ -102,7 +111,7 @@ HandyPal will detect other accessibility plugins and display a warning. We recom
 
 = How do I customize the widget appearance? =
 
-Widget customization (position, colors, icons, button text) is managed from your HandyPal dashboard. Go to your website's Customize page at handypal.net/dashboard to adjust the appearance.
+Open Settings > HandyPal in WordPress to change widget color, icon, size, position, and visibility. You can also customize the same website in your HandyPal dashboard. Saved settings sync between both dashboards.
 
 = What happens if my subscription expires? =
 
@@ -110,10 +119,12 @@ The widget will stop appearing on your site. Your settings are preserved, so if 
 
 == Screenshots ==
 
-1. HandyPal widget on a website
-2. Widget settings panel
-3. WordPress admin settings page
-4. Connection status showing active subscription
+1. Let everyone browse their way: HandyPal's accessibility menu open on a sample shop.
+2. Bigger text, clearer links: the same sample shop before and after a visitor changes it.
+3. One tap to easier reading: the dyslexia-friendly profile changes the font and spacing and highlights links.
+4. Match it to your brand: choose the menu color and which corner it opens from.
+5. See what to fix, and how: results from checking a sample page. Scans and reports are paid features; manual testing is still needed.
+6. Just as easy on a phone: larger text and the same menu on a small screen.
 
 == External Services ==
 
@@ -123,6 +134,11 @@ Service terms: https://www.handypal.net/terms
 Privacy policy: https://www.handypal.net/privacy
 
 == Changelog ==
+
+= 1.5.3 =
+* Clarify visitor tools, paid background fixes, optional AI assistance, and audits.
+* Update setup instructions for the published WordPress.org plugin.
+* Clarify that saved widget settings sync with the HandyPal dashboard.
 
 = 1.5.2 =
 * Refresh clean, visible dashboards every 15 seconds without replacing unsaved edits.

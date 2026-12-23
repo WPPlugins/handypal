@@ -260,7 +260,7 @@ class HandyPal_Admin {
         ?>
         <form id="handypal-customization-form" class="handypal-card" novalidate>
             <h2><?php esc_html_e('Widget Appearance', 'handypal'); ?></h2>
-            <p class="description"><?php esc_html_e('Customize your widget here. Changes sync with your HandyPal dashboard and website.', 'handypal'); ?></p>
+            <p class="description"><?php esc_html_e('Choose how your visitor tools look. Saved changes sync with your HandyPal dashboard and website.', 'handypal'); ?></p>
             <p id="handypal-customization-status" role="status" aria-live="polite"><?php esc_html_e('Loading your current settings…', 'handypal'); ?></p>
             <button type="button" id="handypal-reload-settings" class="button"><?php esc_html_e('Refresh from HandyPal', 'handypal'); ?></button>
             <fieldset id="handypal-customization-fields" disabled>
@@ -308,10 +308,10 @@ class HandyPal_Admin {
                 <ul id="handypal-shared-rules"></ul>
                 <label for="handypal-new-rule"><?php esc_html_e('Page path or pattern', 'handypal'); ?></label>
                 <div class="handypal-page-selector"><input id="handypal-new-rule" type="text" placeholder="/contact/ or /blog/*" /><button type="button" id="handypal-add-rule" class="button"><?php esc_html_e('Add path', 'handypal'); ?></button></div>
-                <h2><?php esc_html_e('Automatic Accessibility Fixes', 'handypal'); ?></h2>
+                <h2><?php esc_html_e('Background Fixes', 'handypal'); ?></h2>
                 <p class="description"><?php esc_html_e('Choose which fixes run on this website. Check your pages after changing these controls. These tools support accessibility work and do not guarantee compliance.', 'handypal'); ?></p>
                 <div id="handypal-remediation-groups"></div>
-                <p><?php esc_html_e('AI fixes and issue review are available in your HandyPal dashboard.', 'handypal'); ?></p>
+                <p><?php esc_html_e('Paid plans include background fixes, optional AI assistance for labels, and audits in your HandyPal dashboard. Review results on your live pages; some issues need manual work.', 'handypal'); ?></p>
                 <button type="submit" class="button button-primary" id="handypal-save-customization"><?php esc_html_e('Save Widget Customization', 'handypal'); ?></button>
             </fieldset>
         </form>
@@ -361,7 +361,7 @@ class HandyPal_Admin {
                         <div class="handypal-card">
                             <h2><?php esc_html_e('Account Token', 'handypal'); ?></h2>
                             <p class="description">
-                                <?php esc_html_e('Enter your account token from the HandyPal dashboard.', 'handypal'); ?>
+                                <?php esc_html_e('Connect your HandyPal account to add visitor tools and keep this website’s settings in sync.', 'handypal'); ?>
                             </p>
 
                             <div class="handypal-token-input">
