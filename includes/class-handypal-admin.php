@@ -15,6 +15,8 @@ if (!defined('ABSPATH')) {
  */
 class HandyPal_Admin {
 
+    private static $saving_validation_result = false;
+
     /**
      * Initialize admin
      */
@@ -116,10 +118,15 @@ class HandyPal_Admin {
         // Preserve existing API key and website info if not being updated
         $sanitized['api_key'] = isset($input['api_key']) ? sanitize_text_field($input['api_key']) : (isset($existing['api_key']) ? $existing['api_key'] : '');
         $sanitized['website_id'] = isset($input['website_id']) ? sanitize_text_field($input['website_id']) : (isset($existing['website_id']) ? $existing['website_id'] : '');
+        if (!empty($existing['website_id']) && $sanitized['website_id'] === $existing['website_id']
+            && isset($input['visibility_synced']) && $input['visibility_synced'] === $existing['website_id']) {
+            $sanitized['visibility_synced'] = $existing['website_id'];
+        }
         $sanitized['website_name'] = isset($input['website_name']) ? sanitize_text_field($input['website_name']) : (isset($existing['website_name']) ? $existing['website_name'] : '');
-        $sanitized['last_validation'] = isset($existing['last_validation']) ? $existing['last_validation'] : 0;
-        $sanitized['validation_status'] = isset($existing['validation_status']) ? $existing['validation_status'] : '';
-        $sanitized['subscription_status'] = isset($existing['subscription_status']) ? $existing['subscription_status'] : '';
+        $validation = self::$saving_validation_result ? $input : $existing;
+        $sanitized['last_validation'] = isset($validation['last_validation']) ? $validation['last_validation'] : 0;
+        $sanitized['validation_status'] = isset($validation['validation_status']) ? $validation['validation_status'] : '';
+        $sanitized['subscription_status'] = isset($validation['subscription_status']) ? $validation['subscription_status'] : '';
 
         // Disconnect the previous website before accepting a replacement token.
         $token_changed = isset($sanitized['token']) && $sanitized['token'] !== (isset($existing['token']) ? $existing['token'] : '');
@@ -171,6 +178,16 @@ class HandyPal_Admin {
         return $sanitized;
     }
 
+    /** Allow the server's verification result through the settings sanitizer. */
+    private static function save_validation_result($settings) {
+        self::$saving_validation_result = true;
+        try {
+            update_option('handypal_settings', $settings);
+        } finally {
+            self::$saving_validation_result = false;
+        }
+    }
+
     /**
      * AJAX handler for token validation
      */
@@ -202,7 +219,7 @@ class HandyPal_Admin {
             $settings['last_validation'] = time();
             $settings['validation_status'] = 'valid';
             $settings['subscription_status'] = isset($validation['subscription']['status']) ? $validation['subscription']['status'] : '';
-            update_option('handypal_settings', $settings);
+            self::save_validation_result($settings);
 
             wp_send_json_success(array(
                 'message' => __('Connection verified!', 'handypal'),
@@ -216,7 +233,7 @@ class HandyPal_Admin {
             $settings['website_name'] = '';
             $settings['last_validation'] = time();
             $settings['validation_status'] = 'invalid';
-            update_option('handypal_settings', $settings);
+            self::save_validation_result($settings);
 
             wp_send_json_error(array(
                 'message' => isset($validation['message']) ? $validation['message'] : __('Validation failed.', 'handypal'),

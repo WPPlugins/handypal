@@ -3,7 +3,7 @@ Contributors: rgenzon
 Tags: accessibility, wcag, ada, a11y, disability
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -103,7 +103,7 @@ The plugin includes JavaScript exclusions for WP Rocket, LiteSpeed Cache, and Au
 
 = Can I use this on multiple sites? =
 
-Yes! Depending on your plan, you can use HandyPal on 1-20+ websites. Each WordPress installation will automatically register as a site on your account.
+Yes! Growth covers up to 5 websites, Scale up to 25, and Enterprise has no website limit. Each WordPress installation will automatically register as a site on your account.
 
 = What if I already have another accessibility plugin? =
 
@@ -134,6 +134,11 @@ Service terms: https://www.handypal.net/terms
 Privacy policy: https://www.handypal.net/privacy
 
 == Changelog ==
+
+= 1.5.4 =
+* The Verify button now shows your current connection and plan status.
+* Visibility settings now stay marked as synced, so they no longer sync repeatedly.
+* Updated how many websites each plan covers.
 
 = 1.5.3 =
 * Clarify visitor tools, paid background fixes, optional AI assistance, and audits.
